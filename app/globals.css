@@ -1,0 +1,289 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root,
+.dark {
+  --bg-base: #05080d;
+  --bg-panel: rgba(14, 22, 30, 0.52);
+  --text-primary: #f4f7fa;
+  --text-secondary: #8f9cad;
+  --text-muted: #728094;
+  /* Smart UI color shelf — Solar Coral reserved for special UI chrome & controls (distinct from per-song bar palettes) */
+  --ui-accent: #ff6b4a;
+  --ui-accent-hover: #ff8b6f;
+  --ui-accent-soft: rgba(255, 107, 74, 0.14);
+  --ui-accent-border: rgba(255, 107, 74, 0.42);
+  --ui-accent-ink: #140805;
+  --vibe-song-rgb: 255, 107, 74;
+  --vibe-border-alpha: 0.34;
+  --vibe-glow-spread: 14px;
+}
+
+html,
+body {
+  background-color: #05080d;
+  color: #f4f7fa;
+  font-family: var(--font-sans), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: var(--font-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Frosted Glass Surfaces — crisp layered borders & preserved sidebar tone */
+.vibe-glass {
+  position: relative;
+  background:
+    linear-gradient(
+      148deg,
+      rgba(255, 255, 255, 0.055) 0%,
+      rgba(255, 255, 255, 0.015) 40%,
+      rgba(9, 14, 21, 0.72) 100%
+    ),
+    rgba(9, 14, 21, 0.64);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+    0 12px 32px -20px rgba(0, 0, 0, 0.72);
+  transition: border-color 180ms ease;
+}
+
+/* Song-Color Bordered Glass Area (preserved main song display styling) */
+.vibe-glass-song {
+  position: relative;
+  background:
+    linear-gradient(
+      142deg,
+      rgba(255, 255, 255, 0.085) 0%,
+      rgba(255, 255, 255, 0.02) 38%,
+      rgba(8, 13, 20, 0.62) 78%,
+      rgba(var(--vibe-song-rgb), 0.08) 100%
+    ),
+    rgba(8, 13, 20, 0.58);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(var(--vibe-song-rgb), var(--vibe-border-alpha));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 1px 0 0 rgba(255, 255, 255, 0.08),
+    0 0 var(--vibe-glow-spread) -10px rgba(var(--vibe-song-rgb), calc(var(--vibe-border-alpha) * 0.5)),
+    0 18px 40px -24px rgba(0, 0, 0, 0.85);
+  transition: border-color 220ms ease;
+}
+
+.vibe-glass-subtle {
+  background: rgba(11, 17, 25, 0.64);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.vibe-glass-bar {
+  background: rgba(8, 12, 18, 0.9);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.vibe-glass-control {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease;
+}
+
+.vibe-glass-control:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.vibe-glass-control:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.vibe-glass-modal {
+  background: rgba(10, 16, 24, 0.95);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 24px 60px -18px rgba(0, 0, 0, 0.9);
+}
+
+/* Subtle tactile grain texture */
+.vibe-frosted-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.055) 0.5px, transparent 0.5px);
+  background-size: 16px 16px;
+}
+
+/* Deliberate, GPU-composited micro-animations */
+@keyframes vibe-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.vibe-enter {
+  animation: vibe-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes vibe-eq-bar {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.vibe-eq-indicator {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.vibe-eq-bar {
+  width: 2px;
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--ui-accent);
+  transform-origin: bottom;
+  animation: vibe-eq-bar 820ms ease-in-out infinite;
+}
+
+.vibe-eq-bar:nth-child(2) {
+  animation-delay: -280ms;
+  animation-duration: 700ms;
+}
+
+.vibe-eq-bar:nth-child(3) {
+  animation-delay: -520ms;
+  animation-duration: 940ms;
+}
+
+@keyframes vibe-sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.vibe-sheet-up {
+  animation: vibe-sheet-up 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vibe-enter,
+  .vibe-eq-bar,
+  .vibe-sheet-up {
+    animation: none;
+  }
+}
+
+/* Thermal optimization on phones */
+@media (max-width: 767px) {
+  .vibe-glass,
+  .vibe-glass-song,
+  .vibe-glass-bar,
+  .vibe-glass-modal {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .vibe-glass {
+    background: rgba(9, 14, 21, 0.92);
+  }
+  .vibe-glass-song {
+    background:
+      linear-gradient(
+        148deg,
+        rgba(255, 255, 255, 0.05) 0%,
+        rgba(8, 13, 20, 0.9) 55%,
+        rgba(var(--vibe-song-rgb), 0.1) 100%
+      ),
+      rgba(8, 13, 20, 0.92);
+  }
+  .vibe-glass-bar {
+    background: rgba(7, 11, 17, 0.96);
+  }
+  .vibe-glass-modal {
+    background: rgba(10, 16, 24, 0.97);
+  }
+}
+
+/* Precision studio fader */
+input[type="range"].vibe-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.22);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].vibe-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--ui-accent);
+  border: 2px solid #05080d;
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+input[type="range"].vibe-slider:hover::-webkit-slider-thumb {
+  background: var(--ui-accent-hover);
+}
+
+input[type="range"].vibe-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--ui-accent);
+  border: 2px solid #05080d;
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+/* Quiet scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.38);
+}
